@@ -4,9 +4,12 @@ Welcome to the BetterDesk documentation wiki. BetterDesk is a complete RustDesk-
 
 - **BetterDesk Server** — A clean-room Go implementation replacing both `hbbs` + `hbbr` with a single binary
 - **BetterDesk Console** — A Node.js (Express.js) web management panel
-- **BetterDesk MGMT Client** — A Tauri v2 desktop app for operators/admins
-- **BetterDesk Agent Client** — A lightweight Tauri v2 endpoint agent
+- **BetterDesk MGMT Client** — A Tauri v2 desktop app for operators/admins ⚠️ *Alpha — not production-ready*
+- **BetterDesk Agent Client** — A lightweight Tauri v2 endpoint agent ⚠️ *Alpha — not production-ready*
 - **BetterDesk Native Agent** — A headless Go binary for servers and IoT (CDAP)
+
+> [!WARNING]
+> The **MGMT Client** and **Agent Client** are in early alpha and should not be used in production. See [[Alpha Software Notice]] for details.
 
 ## 🏁 Quick Start
 

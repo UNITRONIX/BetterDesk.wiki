@@ -2,9 +2,24 @@
 
 BetterDesk provides two Tauri v2 desktop applications and a headless Go agent for different use cases.
 
+> [!WARNING]
+> **The MGMT Client and Agent Client are in early alpha (v1.0.0-alpha) and are NOT production-ready.**
+> They are under active development, may contain bugs, incomplete features, and breaking changes between versions.
+> **Do not deploy these clients in production environments.** For production use, rely on the **Web Console** (Node.js) for administration and the **standard RustDesk client** for remote desktop connections. See the [[Alpha Software Notice]] page for full details.
+
+| Component | Status | Production Use |
+|-----------|--------|----------------|
+| **Go Server** | ✅ Stable | ✅ Recommended |
+| **Web Console (Node.js)** | ✅ Stable | ✅ Recommended |
+| **MGMT Client (Tauri)** | ⚠️ Alpha | ❌ Do not use in production |
+| **Agent Client (Tauri)** | ⚠️ Alpha | ❌ Do not use in production |
+| **Native Agent (Go)** | ✅ Stable | ✅ OK for deployment |
+
 ---
 
 ## BetterDesk MGMT Client
+
+> ⚠️ **Alpha — not production-ready.** See [[Alpha Software Notice]] for known limitations.
 
 **Purpose:** Operator/Admin desktop application for managing devices and conducting remote sessions.
 
@@ -57,6 +72,8 @@ On first launch, enter your BetterDesk server address. The client connects to:
 ---
 
 ## BetterDesk Agent Client
+
+> ⚠️ **Alpha — not production-ready.** See [[Alpha Software Notice]] for known limitations.
 
 **Purpose:** Lightweight endpoint agent installed on managed devices. Provides the end-user interface for help requests and remote assistance.
 

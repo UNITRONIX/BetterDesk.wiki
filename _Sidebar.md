@@ -13,6 +13,7 @@
 - [[Desktop Widget Dashboard|Desktop-Dashboard]]
 
 **Desktop Clients**
+- [[⚠️ Alpha Notice|Alpha-Software-Notice]]
 - [[MGMT Client|Desktop-Clients]]
 - [[Agent Client|Desktop-Clients]]
 - [[Native CDAP Agent|Desktop-Clients]]
