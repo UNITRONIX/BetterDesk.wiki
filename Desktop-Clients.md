@@ -46,7 +46,7 @@ BetterDesk provides two Tauri v2 desktop applications and a headless Go agent fo
 
 ### Installation
 
-Download from the [Releases](https://github.com/UNITRONIX/Rustdesk-FreeConsole/releases) page:
+Download from the [Releases](https://github.com/UNITRONIX/BetterDesk/releases) page:
 
 - **Windows (NSIS):** `BetterDesk_MGMT_1.0.0_x64-setup.exe`
 - **Windows (MSI):** `BetterDesk_MGMT_1.0.0_x64_en-US.msi`
@@ -96,7 +96,7 @@ On first launch, enter your BetterDesk server address. The client connects to:
 
 ### Installation
 
-Download from the [Releases](https://github.com/UNITRONIX/Rustdesk-FreeConsole/releases) page:
+Download from the [Releases](https://github.com/UNITRONIX/BetterDesk/releases) page:
 
 - **Windows (NSIS):** `BetterDesk_Agent_1.0.0_x64-setup.exe`
 
@@ -229,3 +229,11 @@ See [[CDAP]] for the full protocol specification and SDK documentation.
 | **Single Instance** | ✅ Mutex | ✅ Mutex | ✅ PID file |
 | **Tray Icon** | ✅ | ✅ | ❌ |
 | **Binary Size** | ~4 MB (MSI) | ~3 MB (NSIS) | ~10 MB (Go) |
+
+---
+
+## See also
+
+- [[⚠️ Alpha Notice|Alpha-Software-Notice]] — MGMT/Agent limitations
+- [[CDAP]] — Native Go agent protocol
+- [[Web Console|Web-Console]] — recommended admin UI

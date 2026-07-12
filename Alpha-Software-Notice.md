@@ -96,3 +96,11 @@ If you test the alpha clients and encounter bugs, please report via [GitHub Issu
 - Steps to reproduce the issue
 - Screenshots or error logs
 - Server version (Go server + Node.js console)
+
+---
+
+## See also
+
+- [[Desktop Clients|Desktop-Clients]] — component comparison
+- [[Web Console|Web-Console]] — stable production alternative
+- [[Home]] — production vs alpha table

@@ -12,7 +12,7 @@ BetterDesk exposes two HTTP APIs: the **Go Server API** (port 21114) and the **N
 X-API-Key: <your-api-key>
 ```
 
-Used by the Node.js console to communicate with the Go server. The API key is stored in `/opt/rustdesk/.api_key`.
+Used by the Node.js console to communicate with the Go server. The API key is stored in `/opt/betterdesk/.api_key`.
 
 ### JWT Bearer (User API)
 
@@ -303,3 +303,12 @@ curl -X POST http://your-server:21121/api/login \
 | Other endpoints | No limit (API key/JWT required) |
 
 The `429` response includes `Retry-After` header indicating seconds to wait.
+
+---
+
+## See also
+
+- [[User Management|User-Management]] — Pro user JWT auth
+- [[Organizations and RBAC|Organizations-and-RBAC]] — org-scoped endpoints
+- [[CDAP]] — CDAP gateway API
+- [API docs in repo](https://github.com/UNITRONIX/BetterDesk/tree/main/docs/cdap/API_REFERENCE.md)

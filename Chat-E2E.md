@@ -190,3 +190,10 @@ The server:
 - File size limit: 50 MB per transfer
 - Browser WebCrypto API required (no IE11 support)
 - Key pairs stored in localStorage (cleared on browser data wipe)
+
+---
+
+## See also
+
+- [[Security]] — overall security model
+- [[Web Console|Web-Console]] — chat UI in panel

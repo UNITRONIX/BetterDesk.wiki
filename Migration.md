@@ -68,7 +68,7 @@ go build -o migrate .
 ```bash
 ./migrate -mode rust2go \
   -src /path/to/rustdesk/db_v2.sqlite3 \
-  -dst /opt/rustdesk/db_v2.sqlite3
+  -dst /opt/betterdesk/db_v2.sqlite3
 ```
 
 This handles schema differences:
@@ -80,7 +80,7 @@ This handles schema differences:
 
 ```bash
 ./migrate -mode sqlite2pg \
-  -src /opt/rustdesk/db_v2.sqlite3 \
+  -src /opt/betterdesk/db_v2.sqlite3 \
   -dst "postgres://betterdesk:password@localhost:5432/betterdesk?sslmode=disable"
 ```
 
@@ -98,7 +98,7 @@ Migrated data:
 ```bash
 ./migrate -mode pg2sqlite \
   -src "postgres://betterdesk:password@localhost:5432/betterdesk" \
-  -dst /opt/rustdesk/db_v2.sqlite3
+  -dst /opt/betterdesk/db_v2.sqlite3
 ```
 
 Useful for creating portable backups or moving to a smaller deployment.
@@ -108,7 +108,7 @@ Useful for creating portable backups or moving to a smaller deployment.
 ```bash
 ./migrate -mode nodejs2go \
   -src /opt/BetterDeskConsole/data/auth.db \
-  -dst /opt/rustdesk/db_v2.sqlite3 \
+  -dst /opt/betterdesk/db_v2.sqlite3 \
   -node-auth /opt/BetterDeskConsole/data/auth.db
 ```
 
@@ -224,7 +224,7 @@ sudo ./betterdesk.sh
 # Choose option 5 — Backup
 
 # Manual backup
-cp /opt/rustdesk/db_v2.sqlite3 /opt/rustdesk/db_v2.sqlite3.backup
+cp /opt/betterdesk/db_v2.sqlite3 /opt/betterdesk/db_v2.sqlite3.backup
 cp /opt/BetterDeskConsole/data/auth.db /opt/BetterDeskConsole/data/auth.db.backup
 ```
 
@@ -266,3 +266,11 @@ sudo ufw allow 5432/tcp
 ### Duplicate key errors
 
 If migrating to a database that already has data, the migration tool uses `INSERT OR IGNORE` (SQLite) or `ON CONFLICT DO NOTHING` (PostgreSQL) to skip duplicates.
+
+---
+
+## See also
+
+- [[Installation]] — PostgreSQL setup
+- [[Troubleshooting]] — migration failures
+- [Server migration guide](https://github.com/UNITRONIX/BetterDesk/blob/main/docs/troubleshooting/SERVER_MIGRATION.md)

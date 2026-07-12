@@ -20,7 +20,7 @@ This guide covers configuring RustDesk desktop and mobile clients to connect to 
 
 ```bash
 # Public key
-cat /opt/rustdesk/id_ed25519.pub
+cat /opt/betterdesk/id_ed25519.pub
 
 # Or from the API
 curl http://your-server:21114/api/server-config
@@ -86,6 +86,15 @@ RustDesk clients can optionally log in to the server for:
 2. Enter username and password (created in the web console)
 3. If TOTP 2FA is enabled, enter the 6-digit code
 4. After login, address books sync automatically
+
+### Session lifetime
+
+RustDesk client login tokens are **DB-backed** (v3.3.129+):
+- Default **7 days** with sliding renewal on activity
+- Maximum **30 days**
+- Configure under **Settings → Authentication → RustDesk clients** in the web panel
+
+After a server update that changes session handling, users may need to **sign in once** in the RustDesk client.
 
 ### User Roles on Client
 
@@ -165,4 +174,13 @@ curl http://your-server.com:21121/api/login-options
 
 ## Custom Client Branding
 
-RustDesk supports custom branding. BetterDesk is compatible with custom-branded RustDesk clients that respect the standard configuration format. The server does not require any changes for branded clients.
+RustDesk supports custom branding. Use the built-in **Client Generator** in the web panel to build pre-configured clients — see [[Client Generator|Client-Generator]].
+
+---
+
+## See also
+
+- [[Installation]] — server setup
+- [[TLS / SSL Certificates|TLS-SSL]] — HTTPS for API server URLs
+- [[Troubleshooting]] — connection issues
+- [[Client Generator|Client-Generator]] — branded client packages

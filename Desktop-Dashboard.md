@@ -224,3 +224,10 @@ On window resize, `autoReposition()` automatically:
 - Clamps widgets within canvas bounds
 - Shrinks oversized widgets
 - Debounced at 300ms to prevent jitter
+
+---
+
+## See also
+
+- [[Web Console|Web-Console]] — dashboard overview
+- [[User Management|User-Management]] — desktop login and 2FA

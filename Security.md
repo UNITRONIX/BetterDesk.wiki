@@ -1,6 +1,6 @@
 # Security
 
-BetterDesk implements defense-in-depth security across all layers.
+BetterDesk implements defense-in-depth security across all layers. Software is distributed under **AGPL-3.0** — see [[Licensing]]. Panel operators can enable **OIDC/SSO** — see [[OIDC SSO|OIDC-SSO]].
 
 ---
 
@@ -209,3 +209,12 @@ The web console sets standard security headers:
 - `X-XSS-Protection: 1; mode=block`
 - `Referrer-Policy: strict-origin-when-cross-origin`
 - `Content-Security-Policy` (configured per environment)
+
+---
+
+## See also
+
+- [[TLS / SSL Certificates|TLS-SSL]] — transport encryption
+- [[Chat E2E Encryption|Chat-E2E]] — operator chat crypto
+- [[User Management|User-Management]] — 2FA and sessions
+- [[Licensing]] — AGPL and Commercial Grant

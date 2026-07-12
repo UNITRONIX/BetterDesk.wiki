@@ -79,13 +79,13 @@ sudo systemctl restart betterdesk-server
 **Solution:**
 ```bash
 # Check API key on Go server
-cat /opt/rustdesk/.api_key
+cat /opt/betterdesk/.api_key
 
 # Check API key in Node.js console
 grep API_KEY /opt/BetterDeskConsole/.env
 
 # They must match. If not, copy from Go server:
-cp /opt/rustdesk/.api_key /opt/BetterDeskConsole/.api_key
+cp /opt/betterdesk/.api_key /opt/BetterDeskConsole/.api_key
 # Update .env
 sudo systemctl restart betterdesk-console
 ```
@@ -240,9 +240,36 @@ Detailed offline status diagnostics including network, DNS, and process analysis
 
 ---
 
+## RustDesk Client Session Timeout (#242)
+
+**Symptoms:** Desktop/mobile RustDesk clients lose server login after ~24 hours.
+
+**Solution:** Update to v3.3.129+. Sessions are now DB-backed (7-day sliding, 30-day max). After updating, sign in once in each RustDesk client. Adjust TTL under **Settings → Authentication → RustDesk clients**.
+
+---
+
+## HTTP/HTTPS Port Confusion (#219)
+
+**Symptoms:** After toggling HTTP/HTTPS, Go API calls fail or hit port 21121 instead of 21114.
+
+**Cause:** Shared `.env` uses `API_PORT=21121` for the Node Client API proxy; the Go server needs `GO_API_PORT=21114`.
+
+**Solution:** Update to latest build. Verify `betterdesk-server.service` includes `Environment=GO_API_PORT=21114`. Restart both services after toggle.
+
+---
+
 ## Getting Help
 
-1. Check the [GitHub Issues](https://github.com/UNITRONIX/Rustdesk-FreeConsole/issues) for known problems
+1. Check the [GitHub Issues](https://github.com/UNITRONIX/BetterDesk/issues) for known problems
 2. Run diagnostics and include the output in your bug report
 3. Include Go server and Node.js console versions
 4. Include relevant log output (redact sensitive data)
+
+---
+
+## See also
+
+- [[FAQ]] — quick answers
+- [[Configuration]] — ports and environment variables
+- [[Panel Updates|Panel-Updates]] — update failures and stale banners
+- [[Migration Guide|Migration]] — database migration issues

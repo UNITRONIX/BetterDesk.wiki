@@ -108,7 +108,24 @@ Set to `true` if running behind a reverse proxy (nginx, Caddy, Cloudflare). This
 - Reading `X-Forwarded-For` for real client IPs in rate limiting
 - Proper `req.protocol` detection for secure cookies
 
----
+> [!NOTE]
+> UDP/TCP signal on port **21116** cannot use HTTP headers like `X-Forwarded-For`. `TRUST_PROXY` applies to HTTP/API traffic only.
+
+#### `GO_API_PORT` vs `API_PORT`
+
+When both Go server and Node.js console share `.env`:
+- **`GO_API_PORT=21114`** — Go REST API (used by panel proxy)
+- **`API_PORT` / `CLIENT_API_PORT=21121`** — RustDesk Client API (Node.js)
+
+The installer sets `GO_API_PORT=21114` on `betterdesk-server.service` to avoid HTTP/HTTPS toggle conflicts (#219).
+
+#### Update channel
+
+```env
+UPDATE_GITHUB_BRANCH=main   # stable (default) or dev
+```
+
+Switch in **Settings → Updates → Update channel**. See [[Panel Updates|Panel-Updates]].
 
 ## Ports Reference
 
@@ -164,7 +181,7 @@ After=network.target postgresql.service
 Type=simple
 User=root
 WorkingDirectory=/opt/rustdesk
-ExecStart=/opt/rustdesk/betterdesk-server -port 21116 -relay-port 21117 -key id_ed25519
+ExecStart=/opt/betterdesk/betterdesk-server -port 21116 -relay-port 21117 -key id_ed25519
 Restart=always
 RestartSec=5
 
@@ -248,3 +265,12 @@ server {
 ```
 
 > **Note:** Signal, relay, and client API ports (21114-21121) should NOT go through the reverse proxy. They use custom TCP/UDP protocols, not HTTP.
+
+---
+
+## See also
+
+- [[TLS / SSL Certificates|TLS-SSL]] — certificates and dual-mode TLS
+- [[Installation]] — default paths and services
+- [[Docker Deployment|Docker]] — container env vars
+- [[Panel Updates|Panel-Updates]] — `.env` merge on update

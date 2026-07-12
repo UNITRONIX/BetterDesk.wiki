@@ -169,3 +169,11 @@ If no frames arrive for 5 seconds, the client automatically requests a `refreshV
 - FileTransfer is not supported in web remote (use RustDesk desktop client)
 - Audio quality depends on network bandwidth
 - Some keyboard shortcuts may be intercepted by the browser (e.g., Ctrl+W)
+
+---
+
+## See also
+
+- [[Web Console|Web-Console]] — launching remote from Devices page
+- [[MeshAgent]] — MeshCentral-compatible web remote transport
+- [[Client Setup|Client-Setup]] — desktop client alternative

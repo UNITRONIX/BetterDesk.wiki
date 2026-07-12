@@ -98,10 +98,10 @@ TLS_API=Y         # Only for proper (non-self-signed) certs
 The installer automatically adds TLS flags to the systemd service:
 
 ```ini
-ExecStart=/opt/rustdesk/betterdesk-server \
+ExecStart=/opt/betterdesk/betterdesk-server \
   -port 21116 -relay-port 21117 \
-  -tls-cert /opt/rustdesk/cert.pem \
-  -tls-key /opt/rustdesk/key.pem \
+  -tls-cert /opt/betterdesk/cert.pem \
+  -tls-key /opt/betterdesk/key.pem \
   -tls-signal -tls-relay
 ```
 
@@ -216,3 +216,11 @@ For Let's Encrypt, certbot handles renewal automatically. After renewal:
 ```bash
 sudo systemctl restart betterdesk-server
 ```
+
+---
+
+## See also
+
+- [[Configuration]] — TLS flags and ports
+- [[Security]] — encryption layers
+- [[Client Setup|Client-Setup]] — HTTPS API server URLs

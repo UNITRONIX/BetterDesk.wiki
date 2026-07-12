@@ -9,7 +9,7 @@ BetterDesk offers multiple Docker deployment options.
 The fastest way to get started — no build required:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/UNITRONIX/Rustdesk-FreeConsole/main/docker-compose.quick.yml \
+curl -fsSL https://raw.githubusercontent.com/UNITRONIX/BetterDesk/main/docker-compose.quick.yml \
   -o docker-compose.yml
 docker compose up -d
 ```
@@ -32,8 +32,8 @@ docker compose logs console | grep "Admin password"
 Separate containers for each service:
 
 ```bash
-git clone https://github.com/UNITRONIX/Rustdesk-FreeConsole.git
-cd Rustdesk-FreeConsole
+git clone https://github.com/UNITRONIX/BetterDesk.git
+cd BetterDesk
 docker compose up -d --build
 ```
 
@@ -297,3 +297,11 @@ sudo chcon -Rt svirt_sandbox_file_t ./data
 ### Port 5000 Conflict (Single Container)
 
 If both Go server and Node.js try to bind port 5000, ensure `SIGNAL_PORT=21116` is set in the Go server environment. This is set automatically in `supervisord.conf` and `entrypoint.sh`.
+
+---
+
+## See also
+
+- [[Installation]] — bare-metal alternative
+- [[Panel Updates|Panel-Updates]] — GHCR image updates
+- [GHCR package readme](https://github.com/UNITRONIX/BetterDesk/blob/main/docs/docker/GHCR_PACKAGE_README.md)

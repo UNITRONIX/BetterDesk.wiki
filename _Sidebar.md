@@ -1,34 +1,41 @@
-## 📚 BetterDesk Wiki
-
-**Getting Started**
+### Getting Started
 - [[Home]]
 - [[Installation]]
 - [[Configuration]]
 - [[Client Setup|Client-Setup]]
+- [[Panel Updates|Panel-Updates]]
 
-**Web Console**
+### Web Console
 - [[Web Console|Web-Console]]
-- [[User Management|User-Management]]
-- [[Web Remote Desktop|Web-Remote]]
 - [[Desktop Widget Dashboard|Desktop-Dashboard]]
+- [[User Management|User-Management]]
+- [[Organizations and RBAC|Organizations-and-RBAC]]
+- [[OIDC SSO|OIDC-SSO]]
+- [[Client Generator|Client-Generator]]
+- [[Fleet and Policies|Fleet-and-Policies]]
+- [[Web Remote Desktop|Web-Remote]]
 
-**Desktop Clients**
+### Desktop & Agents
 - [[⚠️ Alpha Notice|Alpha-Software-Notice]]
-- [[MGMT Client|Desktop-Clients]]
-- [[Agent Client|Desktop-Clients]]
-- [[Native CDAP Agent|Desktop-Clients]]
+- [[Desktop Clients|Desktop-Clients]]
+- [[CDAP Protocol|CDAP]]
+- [[SDK]]
+- [[MeshAgent]]
 
-**Security**
+### Security
 - [[Security Architecture|Security]]
 - [[TLS / SSL Certificates|TLS-SSL]]
 - [[Chat E2E Encryption|Chat-E2E]]
+- [[Licensing]]
 
-**Advanced**
+### Advanced
 - [[API Reference|API-Reference]]
-- [[CDAP Protocol|CDAP]]
 - [[Docker Deployment|Docker]]
 - [[Migration Guide|Migration]]
 
-**Help**
+### Help
 - [[Troubleshooting]]
 - [[FAQ]]
+
+---
+*Source: [docs/wiki/](https://github.com/UNITRONIX/BetterDesk/tree/main/docs/wiki) in the main repo*

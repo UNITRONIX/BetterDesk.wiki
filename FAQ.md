@@ -18,7 +18,7 @@ Yes. BetterDesk is fully compatible with standard RustDesk desktop and mobile cl
 
 BetterDesk is an independent, open-source project that provides features beyond the RustDesk OSS server:
 - Web management console with dashboard
-- RBAC with 4 user roles (Admin, Operator, Viewer, Pro)
+- RBAC with 6–7 server roles + organizations and 28 granular permissions
 - TOTP 2FA
 - E2E encrypted chat
 - Browser-based remote desktop
@@ -30,7 +30,7 @@ BetterDesk is an independent, open-source project that provides features beyond 
 
 ### Is it free?
 
-Yes. BetterDesk is licensed under Apache License 2.0. Free for personal and commercial use.
+Yes. BetterDesk is licensed under **AGPL-3.0**. You may use it freely; if you modify and run it as a network service, AGPL copyleft applies to those modifications. Sponsors at **$50/month+** on [GitHub Sponsors](https://github.com/sponsors/UNITRONIX) may qualify for an optional **Commercial Grant** for private deployment patches — see [[Licensing]].
 
 ---
 
@@ -55,6 +55,7 @@ Yes. BetterDesk is licensed under Apache License 2.0. Free for personal and comm
 | 21119 | TCP | Optional (WS relay) |
 | 21121 | TCP | ✅ Client API (if clients login) |
 | 5000 | TCP | ✅ Web console |
+| 21122 | TCP | Optional (CDAP gateway) |
 
 ### Can I run it behind a NAT/firewall?
 
@@ -227,9 +228,17 @@ No. The v2.4.0+ update process:
 
 ### How do I update?
 
+**Native install:**
 ```bash
 git pull
 sudo ./betterdesk.sh   # Choose option 2 — Update
+```
+
+Or use **Settings → Updates** in the web panel (recommended — includes backup and preflight checks). See [[Panel Updates|Panel-Updates]].
+
+**Docker (GHCR images):**
+```bash
+docker compose pull && docker compose up -d
 ```
 
 ### Can I downgrade?
@@ -269,8 +278,32 @@ See [[CDAP]] for the full protocol specification.
 
 ### Where do I report bugs?
 
-[GitHub Issues](https://github.com/UNITRONIX/Rustdesk-FreeConsole/issues)
+[GitHub Issues](https://github.com/UNITRONIX/BetterDesk/issues)
 
 ### Can I contribute code?
 
 Yes! Pull requests are welcome. Follow the coding style and conventions described in the repository.
+
+---
+
+## Organizations & SSO
+
+### What are organizations?
+
+Organizations let you scope devices and users for multi-team or MSP deployments. Org admins manage members within their org; global admins manage all orgs. See [[Organizations and RBAC|Organizations-and-RBAC]].
+
+### Can I use Azure AD / Okta / Google login?
+
+Yes. Configure **OIDC / OAuth2** under **Settings → Authentication**. See [[OIDC SSO|OIDC-SSO]].
+
+### Why do RustDesk clients disconnect after ~24 hours?
+
+Fixed in v3.3.129+: client sessions are DB-backed (7-day sliding, 30-day max). Update the server, then sign in once in the RustDesk client. Configure TTL under **Settings → Authentication → RustDesk clients**.
+
+---
+
+## See also
+
+- [[Troubleshooting]] — common fixes
+- [[Licensing]] — AGPL and Commercial Grant
+- [[Panel Updates|Panel-Updates]] — update channels (stable / dev)

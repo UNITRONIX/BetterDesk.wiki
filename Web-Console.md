@@ -99,7 +99,26 @@ Click a device row to open the detail panel:
 
 ## Users Page
 
-Manage console users with four roles. See [[User Management|User-Management]] for details.
+Manage console users and roles. See [[User Management|User-Management]] and [[Organizations and RBAC|Organizations-and-RBAC]].
+
+---
+
+## Additional Panel Pages
+
+| Page | Description |
+|------|-------------|
+| **Organizations** | Multi-tenant orgs, members, scoped devices |
+| **Fleet** | Device groups, batch operations, scaling |
+| **Policies** | Access policies, unattended schedules |
+| **Client Generator** | Branded RustDesk client builds — [[Client Generator\|Client-Generator]] |
+| **Help Requests** | End-user support inbox |
+| **Tickets** | Internal ticket tracking |
+| **CDAP Devices / Studio** | IoT device management and widget editor |
+| **Activity / Reports** | Audit and reporting views |
+| **Security Audit** | Login and API security events |
+| **Server Management** | Go server health, config, API keys |
+| **Settings → Updates** | In-panel updates — [[Panel Updates\|Panel-Updates]] |
+| **Settings → Authentication** | RustDesk client session TTL, OIDC — [[OIDC SSO\|OIDC-SSO]] |
 
 ---
 
@@ -111,7 +130,7 @@ Manage console users with four roles. See [[User Management|User-Management]] fo
 - Copy configuration strings
 
 ### Console Settings
-- Language selection (EN, PL, ZH)
+- Language selection (**26 locales** — auto-discovered from `web-nodejs/lang/`)
 - Console version info
 - Session timeout configuration
 
@@ -165,13 +184,12 @@ When desktop mode is active, the login page transforms into a Windows 11-style e
 
 ## Internationalization (i18n)
 
-The console supports multiple languages:
+The console supports **26 languages** (including EN, PL, DE, FR, ES, JA, ZH, ZH-TW, and more). Languages are auto-discovered from `web-nodejs/lang/*.json`.
 
 | Language | Code | Status |
 |----------|------|--------|
-| English | `en` | ✅ Complete |
-| Polish | `pl` | ✅ Complete |
-| Chinese | `zh` | ✅ Complete |
+| English | `en` | Complete (source) |
+| All others | `ar`, `cs`, `da`, `de`, `es`, … | Maintained — see repo for coverage |
 
 ### Adding a Language
 
@@ -180,4 +198,13 @@ The console supports multiple languages:
 3. Update the `meta` section with language info
 4. The language auto-appears in the selector (auto-discovery from `lang/` directory)
 
-See the [Contributing Translations](https://github.com/UNITRONIX/Rustdesk-FreeConsole/blob/main/docs/development/CONTRIBUTING_TRANSLATIONS.md) guide for details.
+See the [Contributing Translations](https://github.com/UNITRONIX/BetterDesk/blob/main/docs/development/CONTRIBUTING_TRANSLATIONS.md) guide for details.
+
+---
+
+## See also
+
+- [[Desktop Widget Dashboard|Desktop-Dashboard]] — widget reference
+- [[Web Remote Desktop|Web-Remote]] — browser remote sessions
+- [[User Management|User-Management]] — roles and 2FA
+- [[Panel Updates|Panel-Updates]] — upgrading the panel

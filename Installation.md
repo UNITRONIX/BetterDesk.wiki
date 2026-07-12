@@ -1,6 +1,6 @@
 # Installation
 
-BetterDesk supports three installation methods: **Linux (bare-metal)**, **Windows (PowerShell)**, and **Docker**.
+BetterDesk supports three installation methods: **Linux (bare-metal)**, **Windows (PowerShell)**, and **Docker**. Default paths are `/opt/betterdesk` (Go server) and `/opt/BetterDeskConsole` (web panel); the installer still detects legacy `/opt/rustdesk` installs.
 
 ---
 
@@ -30,8 +30,8 @@ BetterDesk supports three installation methods: **Linux (bare-metal)**, **Window
 ### Interactive Mode
 
 ```bash
-git clone https://github.com/UNITRONIX/Rustdesk-FreeConsole.git
-cd Rustdesk-FreeConsole
+git clone https://github.com/UNITRONIX/BetterDesk.git
+cd BetterDesk
 sudo ./betterdesk.sh
 ```
 
@@ -78,7 +78,7 @@ After installation, files are located at:
 
 | Path | Description |
 |------|-------------|
-| `/opt/rustdesk/` | Go server binary, keys, database |
+| `/opt/betterdesk/` | Go server binary, keys, database |
 | `/opt/BetterDeskConsole/` | Node.js web console |
 | `/etc/systemd/system/betterdesk-server.service` | Go server systemd service |
 | `/etc/systemd/system/betterdesk-console.service` | Node.js systemd service |
@@ -103,8 +103,8 @@ journalctl -u betterdesk-console -f
 Open PowerShell **as Administrator**:
 
 ```powershell
-git clone https://github.com/UNITRONIX/Rustdesk-FreeConsole.git
-cd Rustdesk-FreeConsole
+git clone https://github.com/UNITRONIX/BetterDesk.git
+cd BetterDesk
 .\betterdesk.ps1
 ```
 
@@ -141,15 +141,15 @@ Services are registered via NSSM and can be managed from `services.msc`.
 ### Quick Start (Pre-built Images)
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/UNITRONIX/Rustdesk-FreeConsole/main/docker-compose.quick.yml -o docker-compose.yml
+curl -fsSL https://raw.githubusercontent.com/UNITRONIX/BetterDesk/main/docker-compose.quick.yml -o docker-compose.yml
 docker compose up -d
 ```
 
 ### Build Locally
 
 ```bash
-git clone https://github.com/UNITRONIX/Rustdesk-FreeConsole.git
-cd Rustdesk-FreeConsole
+git clone https://github.com/UNITRONIX/BetterDesk.git
+cd BetterDesk
 docker compose up -d --build
 ```
 
@@ -184,7 +184,7 @@ sudo ./betterdesk.sh
 
 # Or use the migration tool directly
 ./tools/migrate/migrate-linux-amd64 -mode sqlite2pg \
-  -src /opt/rustdesk/db_v2.sqlite3 \
+  -src /opt/betterdesk/db_v2.sqlite3 \
   -dst "postgres://user:pass@localhost:5432/betterdesk"
 ```
 
@@ -241,3 +241,12 @@ sudo ./betterdesk.sh
 ```
 
 This removes all services, binaries, and optionally data files.
+
+---
+
+## See also
+
+- [[Configuration]] — environment variables and service units
+- [[Panel Updates|Panel-Updates]] — in-app updates via Settings → Updates
+- [[Docker Deployment|Docker]] — container deployment
+- [[Migration Guide|Migration]] — SQLite ↔ PostgreSQL, RustDesk OSS migration

@@ -1,72 +1,118 @@
-# 🚀 BetterDesk — Wiki
+<div align="center">
 
-Welcome to the BetterDesk documentation wiki. BetterDesk is a complete RustDesk-compatible remote desktop infrastructure consisting of:
+<img src="https://raw.githubusercontent.com/UNITRONIX/BetterDesk/main/betterdesk.png" alt="BetterDesk" width="280">
 
-- **BetterDesk Server** — A clean-room Go implementation replacing both `hbbs` + `hbbr` with a single binary
-- **BetterDesk Console** — A Node.js (Express.js) web management panel
-- **BetterDesk MGMT Client** — A Tauri v2 desktop app for operators/admins ⚠️ *Alpha — not production-ready*
-- **BetterDesk Agent Client** — A lightweight Tauri v2 endpoint agent ⚠️ *Alpha — not production-ready*
-- **BetterDesk Native Agent** — A headless Go binary for servers and IoT (CDAP)
+# BetterDesk Wiki
+
+**RustDesk-compatible remote desktop infrastructure — Go server, Node.js console, CDAP, and browser remote.**
+
+![Version](https://img.shields.io/badge/version-3.3.132-brightgreen.svg)
+![License](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)
+![Go](https://img.shields.io/badge/Go-1.21+-00ADD8.svg)
+![Node.js](https://img.shields.io/badge/Node.js-18+-339933.svg)
+
+</div>
+
+BetterDesk replaces `hbbs` + `hbbr` with a **single Go binary**, adds a full **web management console**, optional **CDAP** for IoT/SCADA devices, and a **browser-based remote desktop** client.
 
 > [!WARNING]
-> The **MGMT Client** and **Agent Client** are in early alpha and should not be used in production. See [[Alpha Software Notice]] for details.
+> **MGMT Client** and **Agent Client** (Tauri desktop apps) are **alpha** — not for production. Use the **Web Console** and standard **RustDesk client** in production. See [[Alpha Software Notice]].
 
-## 🏁 Quick Start
+---
+
+## Quick Start
+
+### Linux (bare metal)
 
 ```bash
-# Linux — one command to install everything
-git clone https://github.com/UNITRONIX/Rustdesk-FreeConsole.git
-cd Rustdesk-FreeConsole
+git clone https://github.com/UNITRONIX/BetterDesk.git
+cd BetterDesk
 sudo ./betterdesk.sh
 ```
 
+Choose **1** for a new installation, or run `sudo ./betterdesk.sh --auto` for non-interactive setup.
+
+### Docker (30 seconds)
+
 ```bash
-# Docker — 30-second setup
-curl -fsSL https://raw.githubusercontent.com/UNITRONIX/Rustdesk-FreeConsole/main/docker-compose.quick.yml -o docker-compose.yml
+curl -fsSL https://raw.githubusercontent.com/UNITRONIX/BetterDesk/main/docker-compose.quick.yml -o docker-compose.yml
 docker compose up -d
 ```
 
-After installation, open **http://your-server:5000** for the web console.
+Open **http://your-server:5000** for the web console. Default install paths: Go server `/opt/betterdesk`, console `/opt/BetterDeskConsole` (legacy `/opt/rustdesk` is still detected by the installer).
 
-## 📖 Documentation
+---
 
-| Topic | Description |
-|-------|-------------|
-| **[[Installation]]** | Full guide for Linux, Windows, and Docker |
-| **[[Configuration]]** | CLI flags, environment variables, .env file |
-| **[[Client Setup|Client-Setup]]** | Configure RustDesk desktop clients |
-| **[[Web Console|Web-Console]]** | Panel features, dashboard, device management |
-| **[[User Management|User-Management]]** | RBAC roles, TOTP 2FA, Pro accounts |
-| **[[Security]]** | E2E encryption, TLS, audit logging |
-| **[[API Reference|API-Reference]]** | REST API endpoints with examples |
-| **[[CDAP]]** | Connected Device Automation Protocol |
-| **[[Desktop Clients|Desktop-Clients]]** | MGMT Client, Agent Client, Native Agent |
-| **[[Web Remote Desktop|Web-Remote]]** | Browser-based remote desktop |
-| **[[Docker Deployment|Docker]]** | Docker and Docker Compose setup |
-| **[[TLS / SSL Certificates|TLS-SSL]]** | Certificate configuration |
-| **[[Migration Guide|Migration]]** | Migrate from RustDesk or between databases |
-| **[[Troubleshooting]]** | Common issues and solutions |
-| **[[FAQ]]** | Frequently asked questions |
+## Documentation
 
-## 🏗️ Architecture Overview
+| Topic | Page |
+|-------|------|
+| **Installation** | [[Installation]] — Linux, Windows, Docker |
+| **Configuration** | [[Configuration]] — CLI flags, `.env`, systemd/NSSM |
+| **Client setup** | [[Client Setup\|Client-Setup]] — RustDesk desktop/mobile |
+| **Web console** | [[Web Console\|Web-Console]] — Dashboard, devices, settings |
+| **Users & RBAC** | [[User Management\|User-Management]], [[Organizations and RBAC\|Organizations-and-RBAC]] |
+| **OIDC / SSO** | [[OIDC SSO\|OIDC-SSO]] |
+| **Client generator** | [[Client Generator\|Client-Generator]] |
+| **Fleet & policies** | [[Fleet and Policies\|Fleet-and-Policies]] |
+| **Panel updates** | [[Panel Updates\|Panel-Updates]] |
+| **Security** | [[Security]] — E2E, TLS, audit |
+| **API** | [[API Reference\|API-Reference]] |
+| **CDAP** | [[CDAP]] — IoT device protocol |
+| **SDK** | [[SDK]] — Python & Node.js CDAP SDK |
+| **Desktop clients** | [[Desktop Clients\|Desktop-Clients]] — MGMT, Agent, Native |
+| **Web remote** | [[Web Remote Desktop\|Web-Remote]] |
+| **MeshAgent** | [[MeshAgent]] — optional MeshCentral compat |
+| **Docker** | [[Docker Deployment\|Docker]] |
+| **TLS / SSL** | [[TLS / SSL Certificates\|TLS-SSL]] |
+| **Migration** | [[Migration Guide\|Migration]] |
+| **Licensing** | [[Licensing]] — AGPL-3.0 & Commercial Grant |
+| **Help** | [[Troubleshooting]], [[FAQ]] |
+
+Deep-dive developer docs live in the repository: [docs/](https://github.com/UNITRONIX/BetterDesk/tree/main/docs).
+
+---
+
+## Architecture Overview
 
 ```
 RustDesk Desktop/Mobile Clients
   ├── UDP/TCP (:21116) ──► Signal Server ──► Registration, PunchHole, Relay
-  ├── TCP     (:21117) ──► Relay Server  ──► Bidirectional io.Copy pipe
-  ├── WS      (:21118) ──► WS Signal     ──► WebSocket-based signal
+  ├── TCP     (:21117) ──► Relay Server  ──► Bidirectional relay pipe
+  ├── WS      (:21118) ──► WS Signal     ──► WebSocket signal
   ├── WS      (:21119) ──► WS Relay      ──► WebSocket relay
   └── HTTP    (:21121) ──► Client API    ──► Login, AB sync, heartbeat
 
+CDAP Agents / SDK Bridges
+  └── WS/HTTP (:21122) ──► CDAP Gateway ──► Metrics, commands, widgets
+
 Admin / Web Console
-  ├── HTTP  (:21114) ──► REST API      ──► JWT/API-key auth
+  ├── HTTP  (:21114) ──► REST API      ──► JWT / API-key auth
   ├── WS    (:21114) ──► Event Stream  ──► Real-time status push
   └── HTTP  (:5000)  ──► Web Console   ──► Node.js + Express + EJS
+
+Optional: MeshCentral compatibility (MeshAgent KVM, terminal, files)
 ```
 
-## 🔗 Links
+---
 
-- **Repository**: [github.com/UNITRONIX/Rustdesk-FreeConsole](https://github.com/UNITRONIX/Rustdesk-FreeConsole)
-- **Issues**: [GitHub Issues](https://github.com/UNITRONIX/Rustdesk-FreeConsole/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/UNITRONIX/Rustdesk-FreeConsole/discussions)
-- **License**: Apache License 2.0
+## Production vs Alpha
+
+| Component | Status | Production use |
+|-----------|--------|----------------|
+| Go Server | Stable | Recommended |
+| Web Console | Stable | Recommended |
+| Native CDAP Agent (Go) | Stable | OK for deployment |
+| RustDesk client (standard) | Stable | Recommended |
+| MGMT Client (Tauri) | Alpha | Do not use |
+| Agent Client (Tauri) | Alpha | Do not use |
+
+---
+
+## Links
+
+- **Repository:** [github.com/UNITRONIX/BetterDesk](https://github.com/UNITRONIX/BetterDesk)
+- **Issues:** [GitHub Issues](https://github.com/UNITRONIX/BetterDesk/issues)
+- **Discussions:** [GitHub Discussions](https://github.com/UNITRONIX/BetterDesk/discussions)
+- **Releases:** [GitHub Releases](https://github.com/UNITRONIX/BetterDesk/releases)
+- **License:** [AGPL-3.0](https://github.com/UNITRONIX/BetterDesk/blob/main/LICENSE) — see [[Licensing]] for the optional Commercial Grant

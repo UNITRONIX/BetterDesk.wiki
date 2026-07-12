@@ -219,68 +219,14 @@ Devices send their manifest after authentication:
 
 ## SDKs
 
-### Python SDK
+See the dedicated [[SDK]] page for Python and Node.js installation, bridge examples, and widget definitions. Quick start:
 
 ```bash
+# Python
 pip install betterdesk-cdap
-```
 
-```python
-from betterdesk_cdap import CDAPBridge, Widget
-
-bridge = CDAPBridge(
-    server="ws://your-server:21122/cdap",
-    api_key="your-key",
-    device_id="SENSOR-001",
-    device_name="Temperature Sensor",
-    device_type="sensor"
-)
-
-# Define widgets
-bridge.add_widget(Widget.gauge("temperature", "Temperature", unit="°C", min=-20, max=50, danger=40, warning=35))
-bridge.add_widget(Widget.toggle("heater", "Heater", group="Controls"))
-
-# Handle commands
-@bridge.on_command("heater")
-async def toggle_heater(action, params):
-    # Toggle heater hardware
-    return {"success": True, "message": "Heater toggled"}
-
-# Update values
-bridge.set_value("temperature", 22.5)
-
-# Run
-await bridge.connect()
-```
-
-### Node.js SDK
-
-```bash
+# Node.js
 npm install betterdesk-cdap
-```
-
-```javascript
-const { CDAPBridge, Widget } = require('betterdesk-cdap');
-
-const bridge = new CDAPBridge({
-  server: 'ws://your-server:21122/cdap',
-  apiKey: 'your-key',
-  deviceId: 'SENSOR-001',
-  deviceName: 'Temperature Sensor',
-  deviceType: 'sensor'
-});
-
-bridge.addWidget(Widget.gauge('temperature', 'Temperature', { unit: '°C', min: -20, max: 50 }));
-
-bridge.on('command', (cmd) => {
-  if (cmd.widget_id === 'heater') {
-    // Toggle heater
-    bridge.respond(cmd.id, { success: true });
-  }
-});
-
-bridge.setValue('temperature', 22.5);
-bridge.connect();
 ```
 
 ---
@@ -352,3 +298,11 @@ The web console renders widgets based on type:
 - File operations enforce path traversal protection (`safePath()`)
 - Command sending requires `operator` role
 - File deletion is audited
+
+---
+
+## See also
+
+- [[SDK]] — Python and Node.js CDAP SDK
+- [[Web Console|Web-Console]] — CDAP device pages in the panel
+- [CDAP docs in repo](https://github.com/UNITRONIX/BetterDesk/tree/main/docs/cdap)
