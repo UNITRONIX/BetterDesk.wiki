@@ -40,7 +40,7 @@ curl http://your-server:21114/api/server-config
    - **API Server**: `http://your-server.com:21121`
    - **Key**: paste the public key from the web console
 
-> **Important:** The API Server must point to port **21121** (Node.js Client API), not 21114 (Go server API). The protocol prefix (`http://`) is required.
+> **Important:** Set **API Server** to port **21121** (RustDesk Client API on Go; some installs still proxy via Node). Do **not** use 21114 for the RustDesk client API field. Include the `http://` or `https://` prefix.
 
 ### Configuration File
 
@@ -95,6 +95,16 @@ RustDesk client login tokens are **DB-backed** (v3.3.129+):
 - Configure under **Settings → Authentication → RustDesk clients** in the web panel
 
 After a server update that changes session handling, users may need to **sign in once** in the RustDesk client.
+
+If login shows **Token generation failed**, update to a build that includes the #284 fix, restart `betterdesk-server`, and sign in again. Check Go logs for `issueClientSession failed` if it persists.
+
+### Supported client versions
+
+| Client | Notes |
+|--------|--------|
+| RustDesk **1.4.7+** | Full AB + TOTP challenge shape |
+| RustDesk **1.4.9** | Compatible; audit attribution enhancements are optional server follow-up |
+| RustDesk **≤1.4.6** | TOTP challenge shape may fail; prefer 1.4.7+ or disable client TOTP only via documented Node env (legacy) |
 
 ### User Roles on Client
 

@@ -2,29 +2,15 @@
 
 The BetterDesk Web Console is a Node.js (Express.js) management panel accessible at **http://your-server:5000**.
 
+The default chrome is the **classic** icon rail + flyout sidebar. You can switch to optional **UX 3.5** (full-list sidebar + solid topbar — not glass) from the navbar; the choice is stored in a cookie. See [[UX 3.5|UX-3.5]].
+
 ---
 
 ## Dashboard
 
-The dashboard provides an overview of your BetterDesk deployment:
+Overview cards: device counts, online status, server uptime, versions.
 
-- **Total Devices** — Count of all registered devices
-- **Online Devices** — Currently connected, with real-time WebSocket updates
-- **Server Uptime** — Go server uptime
-- **System Info** — Hostname, OS, Node.js/Go versions
-
-### Desktop Widget Dashboard
-
-The dashboard supports an **OS-style desktop mode** with:
-- 20+ draggable, resizable widgets
-- Windows 11-style snap layouts (6 predefined zone layouts)
-- Aero Shake, edge-snap, maximize hover picker
-- Dark/light/auto themes with glassmorphism
-- Widget groups (tabbed containers)
-- 4 built-in presets (Monitoring, Helpdesk, Minimal, Developer)
-- Full-screen login screen with TOTP 2FA support
-
-See [[Desktop Dashboard|Desktop-Dashboard]] for the complete widget reference.
+OS-style **Desktop Mode** is not loaded anymore. Use classic or [[UX 3.5|UX-3.5]]. Old notes: [[Desktop Dashboard|Desktop-Dashboard]].
 
 ---
 
@@ -141,15 +127,9 @@ Manage console users and roles. See [[User Management|User-Management]] and [[Or
 
 ---
 
-## OS-Style Login Screen
+## Login screen
 
-When desktop mode is active, the login page transforms into a Windows 11-style experience:
-
-- Wallpaper background with frosted glass card
-- Clock and date overlay (click to dismiss)
-- Multi-user selector (bottom-left avatars)
-- TOTP 2FA with individual digit input boxes
-- Session expiry detection with auto-redirect
+Classic and UX 3.5 use the standard panel login (username / password / optional TOTP). The old Windows 11-style desktop login is retired with Desktop Mode.
 
 ---
 
