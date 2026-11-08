@@ -40,12 +40,15 @@ Pick **1** for a new install, or `sudo ./betterdesk.sh --auto` for non-interacti
 
 ### Docker
 
+All-in-one container (server + relay + console) — recommended:
+
 ```bash
-curl -fsSL https://raw.githubusercontent.com/UNITRONIX/BetterDesk/main/docker-compose.quick.yml -o docker-compose.yml
-docker compose up -d
+curl -fsSL https://raw.githubusercontent.com/UNITRONIX/BetterDesk/main/docker-compose.quick.single.yml -o docker-compose.yml
+docker compose pull && docker compose up -d
+docker compose exec betterdesk betterdesk-show-admin-credentials
 ```
 
-Panel: **http://your-server:5000**. Default paths: Go `/opt/betterdesk`, console `/opt/BetterDeskConsole` (legacy `/opt/rustdesk` still detected).
+Panel: **http://your-server:5000** (plain HTTP). Default paths: Go `/opt/betterdesk`, console `/opt/BetterDeskConsole` (legacy `/opt/rustdesk` still detected). The two-container split layout lives in `docker-compose.quick.yml` — see [[Docker]].
 
 Windows: see [[Installation]].
 
@@ -85,7 +88,7 @@ Optional → :21122 CDAP, :21118/:21119 WebSocket signal/relay
 |-----------|--------|
 | Go server + web console | Production |
 | Stock RustDesk client | Production |
-| Support Agent (Go/Wails, from Generator) | Production path for inbound support |
+| Support Agent (from BetterDesk-Client releases) | Production path for inbound support |
 | Native CDAP agent (Go) | OK when you need headless/IoT |
 | MGMT / Agent (Tauri) | Alpha — do not use |
 | Native BetterDesk Desktop (Flutter) | Early — not for production yet |

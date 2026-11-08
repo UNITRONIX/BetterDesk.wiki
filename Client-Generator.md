@@ -1,73 +1,121 @@
-# Client Generator
+# BetterDesk Agents (Client distribution)
 
-The **BetterDesk Support Generator** in the web console builds **incoming-only** desktop installers from BetterDesk-Client portable templates. Each build injects a server-locked `custom.txt` (rendezvous, relay, API, public key). End users download from a public hub page — no manual network configuration.
+The console page **BetterDesk Agents** (`/agents`; old `/generator` redirects
+here) explains how to get **incoming-only** desktop agents. Production
+BetterDesk servers (typically Linux) **do not compile** clients on the panel
+host — the old in-panel “Client Generator” build UI was removed to avoid
+confusion.
 
-Appearance (logo, colors) is **not** baked into installers. The desktop client loads branding at runtime from the Console **Client Branding API**.
+Signed installers are built on GitHub in
+[BetterDesk-Client](https://github.com/UNITRONIX/BetterDesk-Client)
+(Windows x86 / Windows ARM, Linux for typical distributions, macOS). The
+console **imports** a verified release, caches it under the instance data
+directory, and **serves download links**. End users open a public hub or
+portal page — downloading does not trigger a build.
 
----
-
-## What you get
-
-Each Support bundle produces portable artifacts that:
-
-- Use BetterDesk-Client desktop binaries (AGPL)
-- Force **incoming-only** (`conn-type: incoming`)
-- Override server settings via signed or plain `custom.txt`
-- Target Windows / Linux / macOS (x64 + ARM64 portable)
-
-| Platform | Format |
-|----------|--------|
-| Windows x64 / ARM64 | Portable `.zip` |
-| Linux x64 / ARM64 | Portable `.tar.gz` |
-| macOS Intel / Apple Silicon | Portable `.tar.gz` |
+Appearance (logo, colors) is **not** baked into installers. The desktop
+client loads branding at runtime from the Console **Client Branding API**.
 
 ---
 
-## Module install (first run)
+## Quick start (production — download-only)
 
-Before creating bundles, admins install the **betterdesk-support-generator** module:
+1. Log in as **admin**.
+2. Open **BetterDesk Agents** (`/agents`).
+3. Click **Import latest release** (or download signed packages from
+   BetterDesk-Client releases).
+4. Share the public download / portal links with end users.
+5. After install, the generic agent asks for the BetterDesk HTTPS address
+   (local IP or public), downloads the server public key, and shows a
+   pairing QR (`type: betterdesk-agent-pairing`).
+6. In **Główne → Aktywuj agenta** an operator with `enrollment.approve`
+   scans that QR, sets device name/folder, and activates the pending
+   enrollment.
 
-1. Open **Generator**
-2. Read the AGPL / incoming-only notice and click **Accept terms**
-3. Click **Install from GitHub** — downloads and verifies `generator-templates-*.tar.gz` from [BetterDesk-Client](https://github.com/UNITRONIX/BetterDesk-Client) Releases (`BETTERDESK_CLIENT_REPO`, default `UNITRONIX/BetterDesk-Client`)
-4. Alternatively choose **Install local package** and upload the archive downloaded from a Client release
-5. Click **Finish installation** when status is `ready`
+The outbound HTTPS connection completes enrollment; no inbound port or
+password is required on the agent side.
 
-Module data lives under:
+> **Client note:** the pairing form + QR producer lives in BetterDesk-Client.
+> The panel scanner and `POST /api/agent-pairing/activate` are ready in this
+> repository.
+
+---
+
+## Generic Support Agent releases
+
+The `BetterDesk-Client` repository publishes generic permanent incoming-only
+agents through the protected
+`.github/workflows/betterdesk-support-generic-release.yml` workflow. The
+generic release contains no server URL, organization data or enrollment
+secret.
+
+An administrator imports a signed release through the release API (the
+**BetterDesk Agents** page calls the same endpoint). BetterDesk verifies the Ed25519
+manifest signature, SHA-256 values, target metadata and absence of
+`custom.txt`, then stores the verified files below the instance data
+directory. Public download links serve the local cache, not GitHub
+directly.
+
+Environment:
 
 ```text
-{dataDir}/modules/betterdesk-support-generator/
-  state.json
-  templates/          # extracted generator-templates layout + manifest.json
-  custom-client-signing.seed   # required for production Support builds; from env or file
+BETTERDESK_CLIENT_REPO=UNITRONIX/BetterDesk-Client
+BETTERDESK_CLIENT_ALLOWED_REPOS=UNITRONIX/BetterDesk-Client
+BETTERDESK_CLIENT_GENERATOR_MODE=download
+# Optional: base64 Ed25519 public key matching the Actions signing secret
+# BETTERDESK_SUPPORT_RELEASE_PUBLIC_KEY=
+AGENT_BUILD_WORKER=off
 ```
-
-Signing seed:
-
-- Env: `BETTERDESK_CUSTOM_CLIENT_SIGNING_SEED` (base64 32-byte NaCl seed)
-- Or file `custom-client-signing.seed` copied into the module dir
-
-The module refuses to become ready without a valid seed. Every production Support bundle contains a signed base64 `custom.txt` (Phase B); unsigned plain JSON is available only to debug builds of the client.
 
 ---
 
-## Quick start
+## Legacy / maintainer: embedded local builds
 
-1. Log in as **admin** and finish module install
-2. Open **Generator** → **New Support**
-3. Enter bundle name, optional app name, confirm server / relay / API (prefilled from console defaults)
-4. Select platforms and **Save**
-5. Watch build status; share the download hub link (`/d/:slug`)
+Local Flutter/Cargo compilation on the BetterDesk host is **optional and
+developer-only**. It is not required for production.
 
-### Connection fields
+To enable:
+
+```text
+BETTERDESK_CLIENT_GENERATOR_MODE=embedded
+AGENT_BUILD_WORKER=on
+BETTERDESK_CUSTOM_CLIENT_SIGNING_SEED=<base64 32-byte NaCl seed>
+```
+
+Then install the host toolchain (menu **B** in `betterdesk.sh`, or
+`scripts/install-build-toolchain.sh` / `.ps1`) and sync BetterDesk-Client
+source from the Generator module UI.
+
+Builder data (embedded mode only) lives under:
+
+```text
+{dataDir}/modules/betterdesk-client-builder/
+  state.json
+  source/
+  requests/
+  outputs/
+```
+
+Embedded bundles embed a signed server profile at compile time (no
+`custom.txt` in the delivered archive). That path still needs a full
+platform matrix from a trusted provider for non-host targets.
+
+Windows maintainer hosts:
+
+```powershell
+.\scripts\install-build-toolchain.ps1 -Install
+.\scripts\install-build-toolchain.ps1 -VerifyOnly
+```
+
+---
+
+## Connection defaults (branded / embedded profiles)
 
 Defaults come from `/api/generator/defaults` (`keyService` + `clientConfigHost`):
 
 - Server host / relay host
 - HTTPS toggle + API port
 - Server public key (`id_ed25519.pub`)
-
-The worker writes `custom.txt` beside the binary (or under `Contents/MacOS` on macOS) using the Support Agent example shape (`override-settings`, `conn-type: incoming`).
 
 ### Service and autostart
 
@@ -76,43 +124,14 @@ The bundle editor exposes two opt-in settings:
 - **Install Support Agent service** — creates the platform service.
 - **Start Support Agent automatically** — enables service/startup autostart.
 
-Both are disabled by default. Windows bundles contain PowerShell install/uninstall scripts; Linux bundles contain systemd scripts; macOS bundles contain LaunchDaemon scripts. The scripts request elevation only for the service installation operation.
-
-### Generator environment
-
-For native, Docker and Windows installations configure these values in the BetterDesk environment file:
-
-```text
-BETTERDESK_CLIENT_REPO=UNITRONIX/BetterDesk-Client
-BETTERDESK_CLIENT_RELEASE_TAG=
-BETTERDESK_GITHUB_TOKEN=
-BETTERDESK_CUSTOM_CLIENT_SIGNING_SEED=
-AGENT_ARTIFACT_DIR=<dataDir>/agent-builds
-AGENT_BUILD_WORKER=on
-```
-
-The signing seed is secret. The console service account needs read/write access to the module, build cache and artifact directories, while the seed should be readable only by the console service. Do not expose `agent-builds` or the module directory as a static web directory.
-
----
-
-## Architecture notes
-
-| Piece | Role |
-|-------|------|
-| `supportGeneratorModule.js` | Terms + GitHub template install gate |
-| `customTxtBuilder.js` | Build / sign `custom.txt` (`tweetnacl`) |
-| `clientTemplateWorker.js` | Queue builds, inject templates, store artifacts in `data/agent-builds/` |
-| `agent_bundles` / `agent_bundle_builds` | Existing DB tables (product_type `betterdesk-support`) |
-
-Legacy Go **Support Agent** (`betterdesk-support-agent`) and compile-on-console workers are removed. Old product types (`support-agent`, `agent`, `agent-client`, `rdclient`) normalize to `betterdesk-support` for compatibility.
+Both are disabled by default.
 
 ---
 
 ## Security notes
 
-- Bundles do **not** embed a shared enrollment token
-- Each install registers independently; managed mode issues a `device_token` after operator approval
-- Support clients are **inbound-only** — end users cannot browse or connect outbound to other devices on your infrastructure
-- Support clients load company name, colors and logo at runtime from `GET /api/branding`; branding images are sent through the Client Branding API and are not baked into the bundle.
-- The server does not push generic heartbeat strategy settings to `betterdesk-support` devices.
-- The signing seed on the console must match the public key baked into Client releases.
+- Prefer import + local cache + public links over host toolchain setup.
+- Do not expose `agent-builds`, builder requests or Client source trees as
+  static web directories.
+- The signing seed (embedded mode) is secret and must be readable only by
+  the console service.
